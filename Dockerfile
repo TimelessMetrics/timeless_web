@@ -38,12 +38,6 @@ ENV MIX_ENV="prod"
 # install mix dependencies
 COPY mix.exs mix.lock ./
 RUN mix deps.get --only $MIX_ENV
-# Zero-pins policy: every image build pulls the internal packages fresh on
-# their minor lines, so a release in any timeless repo reaches this deploy
-# on the next build with no coordinated respin and no lockfile ceremony.
-RUN mix deps.update ex_alp ex_openzl rocket timeless_logs \
-    timeless_logs_dashboard timeless_metrics timeless_metrics_dashboard \
-    timeless_phoenix timeless_traces timeless_traces_dashboard
 RUN mkdir config
 
 # copy compile-time config files before we compile dependencies
