@@ -63,8 +63,7 @@ defmodule TimelessWeb.MixProject do
       {:req, "~> 0.5"},
       {:telemetry_metrics, "~> 1.0"},
       {:telemetry_poller, "~> 1.0"},
-      # Tracks main while development is fast; revert to {:timeless_phoenix, "~> 2.0"} once published to hex.
-      {:timeless_phoenix, github: "awksedgreep/timeless_phoenix", branch: "main"},
+      {:timeless_phoenix, "~> 2.0"},
       {:timeless_metrics_dashboard, "~> 0.4"},
       {:mdex, "~> 0.13"},
       {:gettext, "~> 1.0"},
