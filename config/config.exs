@@ -75,6 +75,10 @@ config :logger, :default_formatter,
 # Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason
 
+# The engine is libsql, explicitly — never rely on a library default, and
+# never the deprecated NIF block store (zero-pins/libsql-everywhere policy).
+config :timeless_metrics, engine: :libsql
+
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.
 import_config "#{config_env()}.exs"
