@@ -23,6 +23,10 @@ config :timeless_web, TimelessWebWeb.Endpoint,
 # In test we don't send emails
 config :timeless_web, TimelessWeb.Mailer, adapter: Swoosh.Adapters.Test
 
+# Background cleanup uses its own process, which intentionally does not share
+# an individual test's SQL sandbox checkout.
+config :timeless_web, token_janitor_enabled: false
+
 # Disable swoosh api client as it is only required for production adapters
 config :swoosh, :api_client, false
 

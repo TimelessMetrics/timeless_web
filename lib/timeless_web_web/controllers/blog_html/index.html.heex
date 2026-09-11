@@ -39,4 +39,14 @@
       </div>
     </article>
   </div>
+
+  <nav class="pagination" aria-label="Blog pages">
+    <.link :if={@page > 1} navigate={~p"/blog?page=#{@page - 1}"} class="inline-link">
+      Previous
+    </.link>
+    <span>Page {@page}</span>
+    <.link :if={@has_next_page} navigate={~p"/blog?page=#{@page + 1}"} class="inline-link">
+      Next
+    </.link>
+  </nav>
 </section>

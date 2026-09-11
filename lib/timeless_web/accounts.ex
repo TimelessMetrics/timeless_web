@@ -302,14 +302,30 @@ defmodule TimelessWeb.Accounts do
     :ok
   end
 
+  @doc "Deletes tokens older than the longest token validity period."
+  def delete_expired_user_tokens do
+    {count, _} =
+      Repo.delete_all(
+        from(token in UserToken,
+          where: token.inserted_at < ago(14, "day")
+        )
+      )
+
+    count
+  end
+
   ## Token helper
 
   defp update_user_and_delete_all_tokens(changeset) do
     Repo.transact(fn ->
       with {:ok, user} <- Repo.update(changeset) do
-        tokens_to_expire = Repo.all_by(UserToken, user_id: user.id)
-
-        Repo.delete_all(from(t in UserToken, where: t.id in ^Enum.map(tokens_to_expire, & &1.id)))
+        {_count, tokens_to_expire} =
+          Repo.delete_all(
+            from(token in UserToken,
+              where: token.user_id == ^user.id,
+              select: token
+            )
+          )
 
         {:ok, {user, tokens_to_expire}}
       end

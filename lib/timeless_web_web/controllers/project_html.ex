@@ -1,12 +1,8 @@
 defmodule TimelessWebWeb.ProjectHTML do
   use TimelessWebWeb, :html
 
-  # Raw HTML in a page renders (as Earmark allowed) but sanitized, so a
-  # compromised admin account cannot store markup that scripts the reader.
-  def markdown(text) do
-    Phoenix.HTML.raw(
-      MDEx.to_html!(text, render: [unsafe: true], sanitize: MDEx.default_sanitize_options())
-    )
+  def markdown(project) do
+    Phoenix.HTML.raw(TimelessWeb.Site.render_markdown(project))
   end
 
   def project_tone("timeless-phoenix"), do: "project-pill-azure"

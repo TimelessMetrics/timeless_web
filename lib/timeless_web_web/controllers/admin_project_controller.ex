@@ -4,8 +4,15 @@ defmodule TimelessWebWeb.AdminProjectController do
   alias TimelessWeb.Site
   alias TimelessWeb.Site.Project
 
-  def index(conn, _params) do
-    render(conn, :index, projects: Site.list_projects_for_admin())
+  def index(conn, params) do
+    page = page_number(params)
+    projects = Site.list_projects_for_admin(page: page, page_size: 50, fetch_size: 51)
+
+    render(conn, :index,
+      projects: Enum.take(projects, 50),
+      page: page,
+      has_next_page: length(projects) > 50
+    )
   end
 
   def new(conn, _params) do
@@ -70,4 +77,13 @@ defmodule TimelessWebWeb.AdminProjectController do
       )
     )
   end
+
+  defp page_number(%{"page" => value}) do
+    case Integer.parse(value) do
+      {page, ""} when page > 0 -> page
+      _ -> 1
+    end
+  end
+
+  defp page_number(_params), do: 1
 end

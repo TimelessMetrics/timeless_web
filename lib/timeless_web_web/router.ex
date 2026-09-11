@@ -19,6 +19,18 @@ defmodule TimelessWebWeb.Router do
     plug :accepts, ["json"]
   end
 
+  pipeline :registration_rate_limit do
+    plug TimelessWebWeb.RateLimit,
+      bucket: :registration,
+      rules: [{5, :timer.minutes(15)}]
+  end
+
+  pipeline :login_rate_limit do
+    plug TimelessWebWeb.RateLimit,
+      bucket: :login,
+      rules: [{10, :timer.minutes(1)}, {100, :timer.hours(1)}]
+  end
+
   scope "/", TimelessWebWeb do
     pipe_through :browser
 
@@ -74,7 +86,7 @@ defmodule TimelessWebWeb.Router do
   ## Authentication routes
 
   scope "/", TimelessWeb do
-    pipe_through [:browser, :redirect_if_user_is_authenticated]
+    pipe_through [:browser, :redirect_if_user_is_authenticated, :registration_rate_limit]
 
     get "/users/register", UserRegistrationController, :new
     post "/users/register", UserRegistrationController, :create
@@ -83,18 +95,26 @@ defmodule TimelessWebWeb.Router do
   scope "/", TimelessWeb do
     pipe_through [:browser, :require_authenticated_user]
 
-    get "/chat", ChatController, :show
     get "/users/settings", UserSettingsController, :edit
     put "/users/settings", UserSettingsController, :update
     get "/users/settings/confirm-email/:token", UserSettingsController, :confirm_email
   end
 
   scope "/", TimelessWeb do
-    pipe_through [:browser]
+    pipe_through [:browser, :login_rate_limit]
 
     get "/users/log-in", UserSessionController, :new
     get "/users/log-in/:token", UserSessionController, :confirm
     post "/users/log-in", UserSessionController, :create
     delete "/users/log-out", UserSessionController, :delete
+  end
+
+  scope "/", TimelessWebWeb do
+    pipe_through :browser
+
+    live_session :authenticated,
+      on_mount: [{TimelessWeb.UserAuth, :ensure_authenticated}] do
+      live "/chat", ChatLive
+    end
   end
 end

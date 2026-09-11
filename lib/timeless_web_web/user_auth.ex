@@ -227,6 +227,30 @@ defmodule TimelessWeb.UserAuth do
     end
   end
 
+  @doc """
+  LiveView mount hook that loads and requires an authenticated scope.
+  """
+  def on_mount(:ensure_authenticated, _params, session, socket) do
+    socket =
+      Phoenix.Component.assign_new(socket, :current_scope, fn ->
+        with token when is_binary(token) <- session["user_token"],
+             {user, _token_inserted_at} <- Accounts.get_user_by_session_token(token) do
+          Scope.for_user(user)
+        else
+          _ -> nil
+        end
+      end)
+
+    if socket.assigns.current_scope && socket.assigns.current_scope.user do
+      {:cont, socket}
+    else
+      {:halt,
+       socket
+       |> Phoenix.LiveView.put_flash(:error, "You must log in to access this page.")
+       |> Phoenix.LiveView.redirect(to: ~p"/users/log-in")}
+    end
+  end
+
   defp maybe_store_return_to(%{method: "GET"} = conn) do
     put_session(conn, :user_return_to, current_path(conn))
   end

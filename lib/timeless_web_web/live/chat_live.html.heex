@@ -20,11 +20,11 @@
         <h2>Recent messages</h2>
       </div>
 
-      <div id="chat-messages" class="chat-messages">
-        <article :for={message <- @messages} class="chat-message">
+      <div id="chat-messages" class="chat-messages" phx-update="stream" phx-hook="ChatScroll">
+        <article :for={{dom_id, message} <- @streams.messages} id={dom_id} class="chat-message">
           <div class="chat-message-meta">
-            <span class="project-pill">{message.user.email}</span>
-            <span>{Calendar.strftime(message.inserted_at, "%b %-d, %Y %H:%M")}</span>
+            <span class="project-pill">{message.user_email}</span>
+            <span>{message.formatted_inserted_at}</span>
           </div>
           <p>{message.body}</p>
         </article>

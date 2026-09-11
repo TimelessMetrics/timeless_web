@@ -392,6 +392,19 @@ defmodule TimelessWeb.AccountsTest do
     end
   end
 
+  describe "delete_expired_user_tokens/0" do
+    test "deletes expired rows while retaining valid sessions" do
+      user = user_fixture()
+      expired_token = Accounts.generate_user_session_token(user)
+      valid_token = Accounts.generate_user_session_token(user)
+      offset_user_token(expired_token, -15, :day)
+
+      assert Accounts.delete_expired_user_tokens() == 1
+      refute Repo.get_by(UserToken, token: expired_token)
+      assert Repo.get_by(UserToken, token: valid_token)
+    end
+  end
+
   describe "deliver_login_instructions/2" do
     setup do
       %{user: unconfirmed_user_fixture()}

@@ -280,7 +280,8 @@ The following files were created during the brand session and live in the projec
 - `timeless_banner.jpg` — 2560×1440 YouTube banner (reference for background treatment,
   typography, and overall vibe)
 - `timeless_icon.svg` — Channel icon / logo mark in the circular deep-space treatment
-- `logo-light.svg` — Original logo SVG (source of the infinity path and Trebuchet wordmark)
+- The navigation logo is inline SVG so the same mark and wordmark adapt to both themes
+  without downloading a hidden second asset.
 
 The YouTube banner is the **north star reference** for the website aesthetic. The site should
 feel like you're browsing inside that banner — same atmosphere, same colors, same typography

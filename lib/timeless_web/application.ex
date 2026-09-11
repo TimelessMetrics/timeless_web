@@ -29,6 +29,11 @@ defmodule TimelessWeb.Application do
        ]},
       {DNSCluster, query: Application.get_env(:timeless_web, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: TimelessWeb.PubSub},
+      TimelessWebWeb.Presence,
+      TimelessWeb.RateLimiter,
+      {Task.Supervisor, name: TimelessWeb.TaskSupervisor},
+      TimelessWeb.Site.MarkdownCache,
+      TimelessWeb.Accounts.TokenJanitor,
       TimelessWeb.Chat.Notifier,
       # Start to serve requests, typically the last entry
       TimelessWebWeb.Endpoint

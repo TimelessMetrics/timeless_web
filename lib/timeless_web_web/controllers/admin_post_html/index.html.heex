@@ -38,4 +38,18 @@
       </article>
     </div>
   </section>
+
+  <nav class="pagination" aria-label="Post administration pages">
+    <.link :if={@page > 1} navigate={~p"/admin/posts?page=#{@page - 1}"} class="inline-link">
+      Previous
+    </.link>
+    <span>Page {@page}</span>
+    <.link
+      :if={@has_next_page}
+      navigate={~p"/admin/posts?page=#{@page + 1}"}
+      class="inline-link"
+    >
+      Next
+    </.link>
+  </nav>
 </section>

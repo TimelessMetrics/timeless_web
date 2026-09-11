@@ -1,35 +1,23 @@
 defmodule TimelessWebWeb.ChatLive do
   use TimelessWebWeb, :live_view
 
-  alias TimelessWeb.Accounts
   alias TimelessWeb.Chat
-  alias TimelessWeb.Chat.{Message, Notifier}
+  alias TimelessWeb.Chat.Message
 
   @impl true
-  def mount(_params, %{"user_token" => user_token}, socket) do
-    case Accounts.get_user_by_session_token(user_token) do
-      {user, _token_inserted_at} ->
-        if connected?(socket) do
-          Chat.subscribe()
-          if user.is_admin, do: Notifier.admin_joined()
-        end
+  def mount(_params, _session, socket) do
+    user = socket.assigns.current_scope.user
 
-        {:ok,
-         socket
-         |> assign(:current_user, user)
-         |> assign(:messages, Chat.list_recent_messages())
-         |> assign(:message_form, to_form(Chat.change_message(%Message{}), as: :message))}
-
-      nil ->
-        {:ok, redirect(socket, to: ~p"/users/log-in")}
+    if connected?(socket) do
+      Chat.subscribe()
+      if user.is_admin, do: Chat.track_admin(self(), user.id)
     end
-  end
 
-  @impl true
-  def terminate(_reason, socket) do
-    if socket.assigns[:current_user] && socket.assigns.current_user.is_admin do
-      Notifier.admin_left()
-    end
+    {:ok,
+     socket
+     |> assign(:current_user, user)
+     |> stream(:messages, Chat.list_recent_messages())
+     |> assign(:message_form, to_form(Chat.change_message(%Message{}), as: :message))}
   end
 
   @impl true
@@ -46,10 +34,6 @@ defmodule TimelessWebWeb.ChatLive do
 
   @impl true
   def handle_info({:message_created, message}, socket) do
-    {:noreply, update(socket, :messages, &append_message(&1, message))}
-  end
-
-  defp append_message(messages, message) do
-    (messages ++ [message]) |> Enum.take(-40)
+    {:noreply, stream_insert(socket, :messages, message, limit: -40)}
   end
 end

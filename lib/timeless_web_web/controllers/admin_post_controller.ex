@@ -4,8 +4,15 @@ defmodule TimelessWebWeb.AdminPostController do
   alias TimelessWeb.Site
   alias TimelessWeb.Site.Post
 
-  def index(conn, _params) do
-    render(conn, :index, posts: Site.list_posts_for_admin())
+  def index(conn, params) do
+    page = page_number(params)
+    posts = Site.list_posts_for_admin(page: page, page_size: 50, fetch_size: 51)
+
+    render(conn, :index,
+      posts: Enum.take(posts, 50),
+      page: page,
+      has_next_page: length(posts) > 50
+    )
   end
 
   def new(conn, _params) do
@@ -65,4 +72,13 @@ defmodule TimelessWebWeb.AdminPostController do
       )
     )
   end
+
+  defp page_number(%{"page" => value}) do
+    case Integer.parse(value) do
+      {page, ""} when page > 0 -> page
+      _ -> 1
+    end
+  end
+
+  defp page_number(_params), do: 1
 end
