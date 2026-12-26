@@ -75,7 +75,7 @@ projects = [
 
     It mounts the dashboard pages inside Phoenix LiveDashboard, exports OpenTelemetry spans to TimelessTraces, and keeps metric history available across restarts.
     """,
-    repo_url: "https://github.com/awksedgreep/timeless_phoenix",
+    repo_url: "https://github.com/TimelessMetrics/timeless_phoenix",
     docs_url: "https://hexdocs.pm/timeless_phoenix",
     featured: true,
     sort_order: 10
@@ -91,7 +91,7 @@ projects = [
 
     It is designed to collect and serve telemetry centrally while preserving the same product philosophy: durable data, practical workflows, and a path toward a hosted cloud offering.
     """,
-    repo_url: "https://github.com/awksedgreep/timeless_stack",
+    repo_url: "https://github.com/TimelessMetrics/timeless_stack",
     featured: true,
     sort_order: 20
   },
@@ -106,7 +106,7 @@ projects = [
 
     It powers the persistent charts in the dashboard and is the base primitive for the embedded observability story.
     """,
-    repo_url: "https://github.com/awksedgreep/timeless_metrics",
+    repo_url: "https://github.com/TimelessMetrics/timeless_metrics",
     docs_url: "https://hexdocs.pm/timeless_metrics",
     featured: false,
     sort_order: 30

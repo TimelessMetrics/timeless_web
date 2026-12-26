@@ -7,7 +7,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: awksedgreep/timeless-web
+  IMAGE_NAME: timelessmetrics/timeless-web
 
 jobs:
   build-and-push:

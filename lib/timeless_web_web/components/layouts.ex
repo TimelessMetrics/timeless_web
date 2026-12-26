@@ -121,7 +121,7 @@ defmodule TimelessWebWeb.Layouts do
         </div>
         <div class="footer-links">
           <a
-            href="https://github.com/awksedgreep/timeless_phoenix"
+            href="https://github.com/TimelessMetrics/timeless_phoenix"
             target="_blank"
             rel="noopener noreferrer"
           >

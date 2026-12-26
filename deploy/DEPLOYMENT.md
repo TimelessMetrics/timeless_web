@@ -17,7 +17,7 @@ sudo apt update && sudo apt install -y caddy podman podman-compose
 ## 2. Clone the repo
 
 ```bash
-sudo git clone https://github.com/awksedgreep/timeless_web.git /opt/timeless_web
+sudo git clone https://github.com/TimelessMetrics/timeless_web.git /opt/timeless_web
 ```
 
 ## 3. Configure the app
