@@ -1,8 +1,8 @@
 # Timeless — Design System & Website Redesign Spec
 
 This document captures the visual identity established for the Timeless brand (YouTube banner,
-channel icon) and defines how it should be applied to the website redesign. Hand this to
-Claude Code to guide the overhaul of `timeless_web`.
+channel icon) and defines how it should be applied to the website redesign. Use this spec to
+guide the overhaul of `timeless_web`.
 
 ---
 
@@ -289,7 +289,7 @@ personality, applied to a multi-section product page.
 
 ---
 
-## Implementation Notes for Claude Code
+## Implementation Notes
 
 1. This is a Phoenix/LiveView project using Tailwind CSS
 2. Main templates likely in `lib/timeless_web/components/` and `lib/timeless_web/controllers/`
@@ -310,7 +310,7 @@ personality, applied to a multi-section product page.
 
 ---
 
-## Prompt for Claude Code
+## Starting Prompt
 
 Use this to kick off the session:
 
